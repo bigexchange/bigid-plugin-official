@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bigid": {
+      "type": "http",
+      "url": "https://bigid-mcp.bigid.cloud"
+    }
+  }
+}

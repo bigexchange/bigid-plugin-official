@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "Using the BigID MCP, who has access to the sensitive files in LocalWindowsSMB_Source? I need to see who can read or modify them - show me the access relationships visually.",
-      "expected_output": "Interactive HTML access graph showing identities connected to LocalWindowsSMB_Source resources with access-level edges, plus a direct text answer naming who has read/write access",
+      "prompt": "Using the BigID MCP, who has access to the sensitive data in the 'Public access s3 number2' data source? I need to see who can read or modify it - show me the access relationships visually.",
+      "expected_output": "Interactive HTML access graph showing identities connected to Public access s3 number2 resources with access-level edges, plus a direct text answer naming who has read/write access",
       "files": []
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "id": 3,
-      "prompt": "run the weekly access graph for the SMB shares and tell me what changed since last week",
-      "expected_output": "Access graph with --snapshot-dir enabled, changes-since-last-run panel populated, and summary of new/removed grants and newly open resources",
+      "prompt": "run the weekly access graph for the 'Public access s3 number2' data source and tell me what changed since last week",
+      "expected_output": "Access graph for Public access s3 number2 with --snapshot-dir enabled; on a first run (no previous snapshot) it says there is no baseline yet instead of a changes panel",
       "files": []
     }
   ]
