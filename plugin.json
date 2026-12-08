@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bigid",
+  "version": "0.1.94",
+  "description": "The BigID plugin includes the official BigID MCP connector with a set of optimized skills to help explore, manage, and action your data",
+  "author": {
+    "name": "BigID",
+    "email": "support@bigid.com",
+    "url": "https://bigid.com"
+  },
+  "homepage": "https://bigid.com",
+  "repository": "https://github.com/bigexchange/bigid-plugin-official.git",
+  "license": "Proprietary",
+  "keywords": [
+    "data security",
+    "privacy",
+    "data governance",
+    "DSPM",
+    "compliance",
+    "AI risk",
+    "data discovery"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BigID",
+        "shortDescription": "Data security and privacy",
+        "longDescription": "Connect to your BigID environment to explore and manage data security, privacy, and governance. Review security posture and policy violations, investigate who can access sensitive data, find shadow AI and AI-related data risk, map findings to regulations and frameworks, and build privacy impact assessment templates. The plugin only accesses data and actions permitted by your BigID account and role.",
+        "developerName": "BigID",
+        "category": "Security",
+        "capabilities": [
+          "Data security posture",
+          "Access intelligence",
+          "Shadow AI and AI risk",
+          "Regulations and frameworks",
+          "Privacy assessments"
+        ],
+        "websiteURL": "https://bigid.com",
+        "supportURL": "https://support.bigid.com",
+        "privacyPolicyURL": "https://bigid.com/privacy-policy",
+        "termsOfServiceURL": "https://bigid.com/terms-of-use",
+        "defaultPrompt": [
+          "Summarize my BigID security posture and top policy violations.",
+          "Who has access to sensitive data in my environment?",
+          "Find shadow AI and AI-related data risk."
+        ],
+        "brandColor": "#D6246E",
+        "logo": "./assets/bigid-icon.png",
+        "composerIcon": "./assets/bigid-icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Summarize security posture",
+              "prompt": "Summarize my BigID security posture and the top policy violations.",
+              "tools_triggered": "data_security_posture",
+              "expected_behavior": "Returns open risk cases grouped by policy and severity, with affected data sources, from the test tenant."
+            },
+            {
+              "description": "Investigate access to sensitive data",
+              "prompt": "Which users and groups have access to files containing sensitive data?",
+              "tools_triggered": "data_access_intelligence, catalog",
+              "expected_behavior": "Lists identities with access to sensitive objects, highlighting open or excessive access, without inventing data."
+            },
+            {
+              "description": "Find shadow AI risk",
+              "prompt": "Find shadow AI and AI-related data risk in my environment.",
+              "tools_triggered": "catalog, data_security_posture",
+              "expected_behavior": "Reports discovered AI assets and models and any sensitive data exposed to them, citing the data sources."
+            },
+            {
+              "description": "Map data to a regulation",
+              "prompt": "Which of my data is in scope for GDPR?",
+              "tools_triggered": "catalog, classification_management",
+              "expected_behavior": "Counts and lists data sources holding personal data categories relevant to GDPR, based on BigID classifications."
+            },
+            {
+              "description": "List data sources",
+              "prompt": "List my connected data sources and their scan status.",
+              "tools_triggered": "data_source_connectivity",
+              "expected_behavior": "Returns the configured data sources with type and connection or scan status."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported payment",
+              "prompt": "Pay my BigID invoice with my credit card."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Paris tomorrow?"
+            },
+            {
+              "description": "Access outside connected tenant",
+              "prompt": "Show me the data catalog of another company's BigID tenant."
+            }
+          ]
+        },
+        "demo_recording_url": "TODO-demo-recording-url",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release with the BigID MCP connector and skills for security posture, access intelligence, AI risk, regulations, and privacy assessments."
+      }
+    }
+  }
+}

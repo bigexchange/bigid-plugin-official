@@ -1,22 +1,49 @@
 {
   "name": "bigid",
   "description": "The BigID plugin includes the official BigID MCP connector with a set of optimized skills to help explore, manage, and action your data",
-  "version": "0.1.88",
+  "version": "0.1.94",
   "author": {
     "name": "BigID",
-    "email": "support@bigid.com"
+    "email": "support@bigid.com",
+    "url": "https://bigid.com"
   },
   "homepage": "https://bigid.com",
   "repository": "https://github.com/bigexchange/bigid-plugin-official.git",
   "license": "Proprietary",
+  "keywords": [
+    "data security",
+    "privacy",
+    "data governance",
+    "DSPM",
+    "compliance",
+    "AI risk",
+    "data discovery"
+  ],
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "BigID",
-    "shortDescription": "BigID data security and privacy",
-    "longDescription": "Connect to BigID to explore and manage data governance, privacy, and security operations.",
+    "shortDescription": "Data security and privacy",
+    "longDescription": "Connect to your BigID environment to explore and manage data security, privacy, and governance. Review security posture and policy violations, investigate who can access sensitive data, find shadow AI and AI-related data risk, map findings to regulations and frameworks, and build privacy impact assessment templates. The plugin only accesses data and actions permitted by your BigID account and role.",
     "developerName": "BigID",
     "category": "Security",
-    "capabilities": [],
+    "capabilities": [
+      "Data security posture",
+      "Access intelligence",
+      "Shadow AI and AI risk",
+      "Regulations and frameworks",
+      "Privacy assessments"
+    ],
+    "websiteURL": "https://bigid.com",
+    "supportURL": "https://support.bigid.com",
+    "privacyPolicyURL": "https://bigid.com/privacy-policy",
+    "termsOfServiceURL": "https://bigid.com/terms-of-use",
+    "defaultPrompt": [
+      "Summarize my BigID security posture and top policy violations.",
+      "Who has access to sensitive data in my environment?",
+      "Find shadow AI and AI-related data risk."
+    ],
+    "brandColor": "#D6246E",
     "logo": "./assets/bigid-icon.png",
     "composerIcon": "./assets/bigid-icon.png"
   }

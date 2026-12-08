@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "bigid": {
+      "type": "streamable-http",
+      "url": "https://bigid-mcp.bigid.cloud",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://bigid-mcp.bigid.cloud/authorize",
+            "tokenUrl": "https://bigid-mcp.bigid.cloud/token",
+            "registrationUrl": "https://bigid-mcp.bigid.cloud/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

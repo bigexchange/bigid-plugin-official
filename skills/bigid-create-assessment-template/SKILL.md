@@ -539,5 +539,6 @@ state matches current intent is itself a source of a wrong payload.
 - Never invent a field, section, condition, or field-type value not grounded in either the source document or the real API schema in `references/api-contract.md`.
 - Prefer asking over guessing whenever a mapping decision is ambiguous (section splits, field types, `types`/`baseId`).
 - Preserve the source document's ordering and hierarchy.
+- When listing templates (base/OOTB or custom), always include each template's `id` (e.g. `PIA-OOTB-BASE-TEMPLATE-1`) alongside its title — the `id` is what `baseId` and the `*_by_id` calls need. A `types` value (e.g. `PIA-OOTB-TEMPLATE-TYPE-2`) is not the id.
 - Static text (plain paragraphs/lists with no placeholder) is never turned into a field.
 - The `references/api-contract.md` schema is the only source of truth for the payload shape — not the general field-type conventions used for other document types.

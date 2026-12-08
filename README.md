@@ -165,3 +165,15 @@ claude plugin install git@gitlab.com:bigid/agentic-ai/skills.git
 1. In your Codex environment, open the plugins or extensions settings
 2. Add a new plugin and point it to this repository (or the `.codex-plugin/plugin.json` manifest directly)
 3. Configure your BigID MCP server URL and credentials when prompted
+
+## Manifest and MCP configuration files
+
+Each client reads its own manifest. The MCP server (`https://bigid-mcp.bigid.cloud`, OAuth with dynamic client registration) is declared in each format:
+
+| File | Used by | Notes |
+|------|---------|-------|
+| `.claude-plugin/plugin.json` | Claude Code / Claude Desktop | Declares the MCP server inline; does not read `mcp.json` or `.mcp.json`. |
+| `.codex-plugin/plugin.json` + `.mcp.json` | OpenAI Codex | The Codex manifest points to `./.mcp.json` via `"mcpServers"`. `.mcp.json` carries the OpenAI OAuth settings under `extensions.com.openai.auth`. |
+| `plugin.json` + `mcp.json` (repo root) | OpenAI plugin directory (portable Agent Plugins format) | Root `mcp.json` is discovered automatically. Root `plugin.json` also holds listing, review, and publication metadata for OpenAI submission. |
+
+When the MCP URL or auth endpoints change, update `.claude-plugin/plugin.json`, `.mcp.json`, and `mcp.json` together. Plugin versions in the manifests are stamped by CI on sync (`ci/sync-template.yml`); don't bump them by hand.

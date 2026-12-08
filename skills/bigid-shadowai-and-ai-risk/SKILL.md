@@ -425,8 +425,12 @@ list-actions) in case tenant configuration or the AI surface has changed.
 ## Troubleshooting
 
 **Empty AI surface.** If Step 1's metadata call returns no policy/data-source values
-matching the AI patterns, say so plainly ("no AI-related cases or data sources detected
-in this tenant right now") rather than forcing a result — this is a valid, good answer.
+matching the AI patterns, do not conclude from metadata alone. Run one small Step 2
+`get_actionable_insights_all_cases` query (projected fields, `limit` ~20, open cases)
+and scan the returned `policyName` / `dataSourceType` / `caseLabel` for AI signals.
+Only if that is also empty, say so plainly ("no AI-related cases or data sources
+detected in this tenant right now") and name what you checked — this is a valid,
+good answer.
 
 **Empty results on a scoped query.** A filtered case or catalog query returning zero
 rows is a valid answer, not a failure.
